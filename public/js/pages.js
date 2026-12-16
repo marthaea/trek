@@ -58,12 +58,63 @@
     if (first) { first.focus(); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     return !first;
   }
-  function store(key, record) {
-    try {
-      var list = JSON.parse(localStorage.getItem(key) || '[]');
-      list.unshift(record);
-      localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
-    } catch (e) { /* storage unavailable */ }
+  /* Sends an enquiry to the API (/api/inquiries).
+     Resolves to { ok: true, reference } when saved, { ok: false, fields } when the
+     server rejects a field, or { ok: false, offline: true } when it can't be reached. */
+  var API_INQUIRIES = S.inquiriesEndpoint || '/api/inquiries';
+  function prepareForm(form) {
+    // Honeypot field (hidden from people) and the time the form was opened.
+    if (!form.querySelector('[name="website"]')) {
+      form.insertAdjacentHTML('beforeend', '<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>');
+    }
+    form.dataset.started = String(Date.now());
+  }
+  function showFieldErrors(form, fields, map) {
+    var first = null;
+    Object.keys(fields || {}).forEach(function (k) {
+      var inp = map[k] && $('#' + map[k]);
+      if (!inp) return;
+      var f = inp.closest('.field');
+      f.classList.add('is-invalid');
+      f.insertAdjacentHTML('beforeend', '<span class="err" role="alert">' + esc(fields[k]) + '</span>');
+      if (!first) first = inp;
+    });
+    if (first) { first.focus(); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+  function submitInquiry(form, payload, map) {
+    var btn = form.querySelector('[type="submit"]');
+    var label = btn.innerHTML;
+    var note = form.querySelector('.form-error');
+    if (note) note.remove();
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending…';
+    payload.website = (form.querySelector('[name="website"]') || {}).value || '';
+    payload.started_at = Number(form.dataset.started) || 0;
+    payload.source_page = location.pathname;
+    return fetch(API_INQUIRIES, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.ok && data.reference) return { ok: true, reference: data.reference };
+        if (res.status === 422) { showFieldErrors(form, data.fields, map); return { ok: false, fields: data.fields }; }
+        return { ok: false, offline: true };
+      });
+    }).catch(function () {
+      return { ok: false, offline: true };
+    }).then(function (r) {
+      btn.disabled = false;
+      btn.innerHTML = label;
+      return r;
+    });
+  }
+  function offlineNote(form, waHref, mailHref) {
+    form.insertAdjacentHTML('beforeend',
+      '<div class="form-error" role="alert"><strong>We couldn\'t send this right now.</strong> Please try again in a moment, or send it straight to our team:' +
+      '<div class="hero-ctas" style="margin-top:14px"><a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="' + waHref + '">' + icon('chat') + 'Send via WhatsApp</a>' +
+      '<a class="btn btn-outline" href="' + mailHref + '">' + icon('mail') + 'Send via email</a></div></div>');
+    form.querySelector('.form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /* ======================================================================
@@ -511,26 +562,33 @@
     $('#c-mail-text').textContent = email;
     $('#c-mail-card').href = 'mailto:' + email;
     var form = $('#contact-form'), done = $('#contact-success');
+    prepareForm(form);
+    var map = { name: 'c-name', email: 'c-email', phone: 'c-phone', country: 'c-country', subject: 'c-subject', message: 'c-msg' };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate(form)) return;
       var v = function (id) { return $('#' + id).value.trim(); };
-      var rec = { name: v('c-name'), email: v('c-email'), phone: v('c-phone'), country: v('c-country'), subject: v('c-subject'), message: v('c-msg'), createdAt: new Date().toISOString() };
-      store('trek_uganda_enquiries', rec);
+      var rec = { type: 'contact', name: v('c-name'), email: v('c-email'), phone: v('c-phone'), country: v('c-country'), subject: v('c-subject'), message: v('c-msg') };
       var text = 'Hello Trek Uganda,\n\n' + rec.message + '\n\n' + rec.name + (rec.country ? ' (' + rec.country + ')' : '') + '\n' + rec.email + ' · ' + rec.phone;
-      form.hidden = true;
-      done.hidden = false;
-      done.innerHTML = '<div style="text-align:center;padding:20px 0"><div class="success-ico">' + icon('check') + '</div>' +
-        '<h2 class="h-sub">Thank you, <em>' + esc(rec.name.split(' ')[0]) + '</em></h2>' +
-        '<p class="lead" style="margin:14px auto 0;max-width:30rem">To make sure your message reaches our team straight away, send it with one tap:</p>' +
-        '<div class="hero-ctas" style="justify-content:center">' +
-          '<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="' + T.waLink(rec.subject + '\n\n' + text) + '">' + icon('chat') + 'Send via WhatsApp</a>' +
-          '<a class="btn btn-outline" href="mailto:' + esc(email) + '?subject=' + encodeURIComponent(rec.subject) + '&body=' + encodeURIComponent(text) + '">' + icon('mail') + 'Send via email</a>' +
-        '</div><button type="button" class="text-link" id="c-again" style="margin-top:26px">Write another message</button></div>';
-      $('#c-again').addEventListener('click', function () { form.reset(); form.hidden = false; done.hidden = true; });
-      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      submitInquiry(form, rec, map).then(function (r) {
+        if (!r.ok) {
+          if (r.offline) offlineNote(form, T.waLink(rec.subject + '\n\n' + text), 'mailto:' + esc(email) + '?subject=' + encodeURIComponent(rec.subject) + '&body=' + encodeURIComponent(text));
+          return;
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.innerHTML = '<div style="text-align:center;padding:20px 0"><div class="success-ico">' + icon('check') + '</div>' +
+          '<h2 class="h-sub">Thank you, <em>' + esc(rec.name.split(' ')[0]) + '</em></h2>' +
+          '<p class="lead" style="margin:14px auto 0;max-width:30rem">Your message has reached our Kampala team. We usually reply within 24 hours.</p>' +
+          '<div class="ref-box" style="margin:22px auto 0"><span>Your reference</span><strong>' + esc(r.reference) + '</strong></div>' +
+          '<p style="margin-top:18px">Need an answer sooner? <a class="text-link" target="_blank" rel="noopener noreferrer" href="' + T.waLink('Hello Trek Uganda, following up on my enquiry ' + r.reference + '.') + '">Message us on WhatsApp</a></p>' +
+          '<button type="button" class="text-link" id="c-again" style="margin-top:20px">Write another message</button></div>';
+        $('#c-again').addEventListener('click', function () { form.reset(); prepareForm(form); form.hidden = false; done.hidden = true; });
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
   }
+
 
   /* ======================================================================
      BOOKING + LIVE QUOTE
@@ -603,28 +661,38 @@
     $('#book-form').addEventListener('change', update);
     update();
 
-    $('#book-form').addEventListener('submit', function (e) {
+    var bookForm = $('#book-form');
+    prepareForm(bookForm);
+    var bookMap = { name: 'b-name', email: 'b-email', phone: 'b-phone', country: 'b-country', package_title: 'b-package', travel_date: 'b-date', adults: 'b-adults' };
+    bookForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate(this)) return;
       var r = compute(), v = function (id) { return $('#' + id).value.trim(); };
-      var ref = 'TUG-' + String(new Date().getFullYear()).slice(-2) + Math.random().toString(36).slice(2, 8).toUpperCase();
-      var rec = { reference: ref, fullName: v('b-name'), email: v('b-email'), phone: v('b-phone'), country: v('b-country'), packageTitle: r.p.title,
-        travelDate: date.value, adults: r.a, children: r.c, tier: r.tier, addons: r.addons, estimatedTotal: r.totalText, specialRequests: v('b-special'), createdAt: new Date().toISOString() };
-      store('trek_uganda_bookings', rec);
-      var summary = 'Safari enquiry ' + ref + '\nPackage: ' + rec.packageTitle + '\nStart date: ' + rec.travelDate + '\nTravellers: ' + rec.adults + ' adults, ' + rec.children + ' children' +
-        '\nLodge style: ' + rec.tier + '\nExtras: ' + (rec.addons.join(', ') || 'None') + (SHOW ? '\nIndicative total: ' + rec.estimatedTotal : '') +
-        (rec.specialRequests ? '\nRequests: ' + rec.specialRequests : '') + '\n\n' + rec.fullName + ' (' + rec.country + ')\n' + rec.email + ' · ' + rec.phone;
-      $('#book-layout').hidden = true;
-      var s = $('#book-success');
-      s.hidden = false;
-      s.innerHTML = '<div class="success fade-up"><div class="success-ico">' + icon('check') + '</div>' +
-        '<h2>Your safari is <em style="font-family:var(--f-serif);text-transform:none;color:var(--sun)">taking shape</em></h2>' +
-        '<p>Thank you, ' + esc(rec.fullName.split(' ')[0]) + '. Send this reference to our Kampala team so we can check permits and lodges for <strong>' + esc(rec.packageTitle) + '</strong>' + (SHOW ? ' (indicative ' + esc(rec.estimatedTotal) + ')' : '') + '.</p>' +
-        '<div class="ref-box"><span>Your reference</span><strong>' + ref + '</strong></div>' +
-        '<div class="hero-ctas"><a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="' + T.waLink(summary) + '">' + icon('chat') + 'Send via WhatsApp</a>' +
-        '<a class="btn btn-outline" href="mailto:' + esc(S.contactEmail || '') + '?subject=' + encodeURIComponent('Safari enquiry ' + ref + ': ' + rec.packageTitle) + '&body=' + encodeURIComponent(summary) + '">' + icon('mail') + 'Send via email</a></div></div>';
-      window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+      var rec = { type: 'booking', name: v('b-name'), email: v('b-email'), phone: v('b-phone'), country: v('b-country'),
+        package_slug: r.p.slug, package_title: r.p.title, travel_date: date.value, adults: r.a, children: r.c,
+        lodge_style: r.tier, extras: r.addons, message: v('b-special') };
+      var summary = 'Package: ' + rec.package_title + '\nStart date: ' + rec.travel_date + '\nTravellers: ' + rec.adults + ' adults, ' + rec.children + ' children' +
+        '\nLodge style: ' + rec.lodge_style + '\nExtras: ' + (rec.extras.join(', ') || 'None') +
+        (rec.message ? '\nRequests: ' + rec.message : '') + '\n\n' + rec.name + (rec.country ? ' (' + rec.country + ')' : '') + '\n' + rec.email + ' · ' + rec.phone;
+      submitInquiry(bookForm, rec, bookMap).then(function (res) {
+        if (!res.ok) {
+          if (res.offline) offlineNote(bookForm, T.waLink('Safari enquiry\n' + summary), 'mailto:' + esc(S.contactEmail || '') + '?subject=' + encodeURIComponent('Safari enquiry: ' + rec.package_title) + '&body=' + encodeURIComponent(summary));
+          return;
+        }
+        var ref = res.reference;
+        $('#book-layout').hidden = true;
+        var s = $('#book-success');
+        s.hidden = false;
+        s.innerHTML = '<div class="success fade-up"><div class="success-ico">' + icon('check') + '</div>' +
+          '<h2>Your safari is <em style="font-family:var(--f-serif);text-transform:none;color:var(--sun)">taking shape</em></h2>' +
+          '<p>Thank you, ' + esc(rec.name.split(' ')[0]) + '. Our Kampala team has your enquiry for <strong>' + esc(rec.package_title) + '</strong> and will check permits and lodges, then send a tailored quote within 24 hours.</p>' +
+          '<div class="ref-box"><span>Your reference</span><strong>' + esc(ref) + '</strong></div>' +
+          '<div class="hero-ctas"><a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="' + T.waLink('Hello Trek Uganda, following up on my safari enquiry ' + ref + ' (' + rec.package_title + ').') + '">' + icon('chat') + 'Follow up on WhatsApp</a>' +
+          '<a class="btn btn-outline" href="index.html">Back to home</a></div></div>';
+        window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+      });
     });
+
   }
 
   var routes = {

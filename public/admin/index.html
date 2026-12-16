@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0E0F0C" />
+  <title>Enquiries | Trek Uganda Admin</title>
+  <link rel="icon" href="../assets/brand/trek-uganda-logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Sign in -->
+  <main class="login" id="login" hidden>
+    <form class="login-card" id="login-form" novalidate>
+      <img src="../assets/brand/trek-uganda-logo.jpeg" alt="Trek Uganda Wildlife Safaris" class="login-logo" />
+      <h1>Enquiries <em>portal</em></h1>
+      <p class="muted">Sign in to see and answer contact messages and safari enquiries.</p>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <p class="login-error" id="login-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-sun" id="login-btn">Sign in</button>
+      <a class="back-link" href="../index.html">Back to the website</a>
+    </form>
+  </main>
+
+  <!-- Portal -->
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="./"><img src="../assets/brand/trek-uganda-logo.jpeg" alt="" /><span>Trek Uganda <em>Admin</em></span></a>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="/api/admin/inquiries/export" id="export-btn" title="Download all enquiries as a spreadsheet (CSV)">Export CSV</a>
+        <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener">View site</a>
+        <button class="btn btn-ghost" id="logout-btn" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="kicker">Inbox</p>
+          <h1>Enquiries</h1>
+        </div>
+        <p class="muted" id="updated-at"></p>
+      </div>
+
+      <section class="stats" id="stats" aria-label="Summary"></section>
+
+      <section class="toolbar" aria-label="Filters">
+        <div class="seg" id="type-seg" role="group" aria-label="Type">
+          <button type="button" data-type="" class="is-active">All</button>
+          <button type="button" data-type="booking">Safari enquiries</button>
+          <button type="button" data-type="contact">Messages</button>
+        </div>
+        <select id="status-filter" aria-label="Status">
+          <option value="">All open (not spam)</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="quoted">Quote sent</option>
+          <option value="booked">Booked</option>
+          <option value="closed">Closed</option>
+          <option value="spam">Spam</option>
+          <option value="all">Everything</option>
+        </select>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="Search name, email, reference, safari…" aria-label="Search" />
+        </label>
+        <button class="btn btn-ghost" id="refresh-btn" type="button" title="Refresh">Refresh</button>
+      </section>
+
+      <section class="list" id="list" aria-live="polite"></section>
+      <div class="more"><button class="btn btn-ghost" id="more-btn" type="button" hidden>Load more</button></div>
+    </main>
+
+    <!-- Detail drawer -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="d-title" role="dialog">
+      <div class="drawer-inner" id="drawer-body"></div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

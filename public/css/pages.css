@@ -534,3 +534,10 @@ a.c-card:hover { transform: translateX(6px); border-color: var(--sun); }
 .xp-media { position: relative; }
 .xp-credit { position: absolute; right: 10px; bottom: 10px; font-size: 11px; color: rgba(255,255,255,.85); background: rgba(14,15,12,.45); padding: 3px 8px; border-radius: 999px; text-decoration: none; backdrop-filter: blur(4px); }
 .xp-credit:hover { color: #fff; background: rgba(14,15,12,.7); }
+
+/* Enquiry sending states */
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; display: inline-block; margin-right: 10px; vertical-align: -3px; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+button[disabled] { opacity: .75; cursor: progress; }
+.form-error { margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: rgba(232,67,46,.08); border: 1px solid rgba(232,67,46,.3); font-size: 14.5px; }
