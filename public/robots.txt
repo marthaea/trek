@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://trek-uganda.netlify.app/sitemap.xml
+Sitemap: https://trekug.netlify.app/sitemap.xml

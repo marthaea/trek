@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
-const SITE = (process.env.SITE_URL || process.env.URL || 'https://trek-uganda.netlify.app').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || process.env.URL || 'https://trekug.netlify.app').replace(/\/+$/, '');
 const BRAND = 'Trek Uganda Wildlife Safaris';
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -141,6 +141,8 @@ function headBlock(p) {
     `<meta property="og:title" content="${esc(ogTitle)}" />`,
     `<meta property="og:description" content="${esc(p.description)}" />`,
     `<meta property="og:image" content="${esc(abs(p.image))}" />`,
+    `<meta property="og:image:secure_url" content="${esc(abs(p.image))}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(ogTitle)}" />`,
