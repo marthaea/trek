@@ -27,6 +27,21 @@
       <button type="submit" class="btn btn-sun" id="login-btn">Sign in</button>
       <a class="back-link" href="../index.html">Back to the website</a>
     </form>
+
+    <!-- Second step: authenticator or recovery code -->
+    <form class="login-card" id="mfa-form" hidden novalidate>
+      <div class="shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></div>
+      <h1>Two-step <em>check</em></h1>
+      <p class="muted" id="mfa-hint">Open your authenticator app and enter the 6-digit code for Trek Uganda Admin.</p>
+      <label class="field">
+        <span id="mfa-label">Authentication code</span>
+        <input type="text" id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="14" spellcheck="false" autocapitalize="off" class="code-input" />
+      </label>
+      <p class="login-error" id="mfa-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-sun" id="mfa-btn">Verify and sign in</button>
+      <button type="button" class="link-btn" id="mfa-switch">Lost your phone? Use a recovery code</button>
+      <button type="button" class="link-btn muted" id="mfa-cancel">Start again</button>
+    </form>
   </main>
 
   <!-- Portal -->
@@ -36,6 +51,7 @@
       <div class="top-actions">
         <a class="btn btn-ghost" href="/api/admin/inquiries/export" id="export-btn" title="Download all enquiries as a spreadsheet (CSV)">Export CSV</a>
         <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener">View site</a>
+        <button class="btn btn-ghost" id="security-btn" type="button">Security</button>
         <button class="btn btn-ghost" id="logout-btn" type="button">Sign out</button>
       </div>
     </header>
@@ -48,6 +64,8 @@
         </div>
         <p class="muted" id="updated-at"></p>
       </div>
+
+      <div class="notice" id="notice" role="status" hidden></div>
 
       <section class="stats" id="stats" aria-label="Summary"></section>
 
@@ -82,6 +100,10 @@
     <div class="scrim" id="scrim" hidden></div>
     <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="d-title" role="dialog">
       <div class="drawer-inner" id="drawer-body"></div>
+    </aside>
+    <!-- Security panel -->
+    <aside class="drawer drawer-wide" id="sec-drawer" aria-hidden="true" aria-labelledby="sec-title" role="dialog">
+      <div class="drawer-inner" id="sec-body"></div>
     </aside>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>

@@ -59,12 +59,41 @@ Enquiries are always saved and shown in the portal, with or without email alerts
 
 Each visitor gets a reference: `TUC-…` for messages and `TUG-…` for safari enquiries.
 
-**Security:**
-- One shared password, checked on the server.
-- The session sits in an HttpOnly, SameSite=Strict cookie that lasts 12 hours.
-- Wrong passwords are slowed down.
+### Security
+
+Open **Security** in the portal's top bar.
+
+**Two-step verification (recommended).** After the password, the portal asks for a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password and similar).
+1. Click **Set up two-step verification** and scan the QR code.
+2. Confirm with a code and your password.
+3. Save the 10 recovery codes it shows. Each one signs you in once if you lose your phone.
+
+Turning it on signs out every other device. It needs `ADMIN_SESSION_SECRET`, which encrypts the authenticator key in the database.
+
+**Sessions.**
+- Sessions are stored on the server: **Sign out** ends them for real.
+- They end after 2 hours without activity or 12 hours in total.
+- The Security panel lists every signed-in device, and you can sign any of them out.
+- Changing `ADMIN_PASSWORD` or `ADMIN_SESSION_SECRET` in Netlify (then redeploying) signs every device out.
+
+**Lockout.** 5 wrong passwords or codes from one network pause sign-in from that network for 15 minutes. Other networks are not affected.
+
+**Activity log.** Sign-ins, failed attempts, lockouts, status changes, notes, deletions, exports and security changes, with device and IP address, kept for 180 days.
+
+**Browser protections.**
+- The portal pages send a strict Content Security Policy: only the portal's own scripts run, and it can't be framed.
+- The cookie is `__Host-`, HttpOnly, Secure and SameSite=Strict.
+- Changes must come from the portal itself (custom header, Origin and Fetch-Metadata checks).
 - Search engines are told not to index the portal.
-- Forms have a hidden honeypot field and a timing check against spam bots.
+
+**Public forms** have a hidden honeypot field and a timing check against spam bots.
+
+**Lost your phone and your recovery codes?**
+1. In Netlify, add `ADMIN_SKIP_2FA` = `true` and redeploy. You can then sign in with the password alone, and the portal shows a red warning while this is on.
+2. Open **Security**, turn two-step off, then set it up again on your new phone.
+3. Delete `ADMIN_SKIP_2FA` and redeploy.
+
+This also applies if you change `ADMIN_SESSION_SECRET` while two-step is on, because the stored key can no longer be read.
 
 ## Run it locally
 

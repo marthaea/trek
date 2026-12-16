@@ -38,7 +38,42 @@ CREATE TABLE IF NOT EXISTS inquiries (
 );
 CREATE INDEX IF NOT EXISTS inquiries_created_idx ON inquiries (created_at DESC);
 CREATE INDEX IF NOT EXISTS inquiries_status_idx ON inquiries (status);
+
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  id          BIGSERIAL PRIMARY KEY,
+  token_hash  TEXT NOT NULL UNIQUE,
+  stage       TEXT NOT NULL DEFAULT 'full',
+  key_tag     TEXT NOT NULL,
+  ip          TEXT NOT NULL DEFAULT '',
+  user_agent  TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_seen   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at  TIMESTAMPTZ NOT NULL
+);
+CREATE TABLE IF NOT EXISTS admin_attempts (
+  id          BIGSERIAL PRIMARY KEY,
+  ip          TEXT NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS admin_attempts_ip_idx ON admin_attempts (ip, created_at DESC);
+CREATE TABLE IF NOT EXISTS admin_settings (
+  key         TEXT PRIMARY KEY,
+  value       JSONB NOT NULL,
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS admin_audit (
+  id          BIGSERIAL PRIMARY KEY,
+  action      TEXT NOT NULL,
+  detail      TEXT NOT NULL DEFAULT '',
+  ip          TEXT NOT NULL DEFAULT '',
+  user_agent  TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS admin_audit_created_idx ON admin_audit (created_at DESC)
 `;
+// The last index created above. If it exists the whole schema is in place, so a
+// cold start needs one round trip instead of one per statement.
+const SCHEMA_MARKER = 'public.admin_audit_created_idx';
 
 let queryFn = null;
 let ready = null;
@@ -61,10 +96,12 @@ async function connect() {
   return async (text, params = []) => (await db.query(text, params)).rows;
 }
 
-async function exec(text, params) {
+export async function exec(text, params) {
   if (!ready) {
     ready = (async () => {
       queryFn = await connect();
+      const [m] = await queryFn('SELECT to_regclass($1) IS NOT NULL AS ok', [SCHEMA_MARKER]);
+      if (m && m.ok) return;
       for (const stmt of SCHEMA.split(';').map((s) => s.trim()).filter(Boolean)) await queryFn(stmt);
     })().catch((e) => { ready = null; throw e; });
   }

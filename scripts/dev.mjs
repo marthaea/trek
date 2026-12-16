@@ -37,6 +37,16 @@ for (const file of (await readdir(fnDir)).filter((f) => f.endsWith('.mjs'))) {
   }
 }
 
+// Headers from netlify.toml ([[headers]] blocks), applied to static files like Netlify does.
+const HEADER_RULES = [];
+for (const block of readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8').split('[[headers]]').slice(1)) {
+  const m = block.match(/for\s*=\s*"([^"]+)"/);
+  if (!m) continue;
+  const values = {};
+  for (const [, k, v] of block.matchAll(/^\s*([A-Za-z-]+)\s*=\s*"(.*)"\s*$/gm)) if (k !== 'for') values[k] = v;
+  HEADER_RULES.push({ re: new RegExp('^' + m[1].replace(/[.]/g, '\\.').replace(/\*/g, '.*') + '$'), values });
+}
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain' };
@@ -51,7 +61,8 @@ async function serveStatic(req, res, pathname) {
     }
     const body = await readFile(file);
     const headers = { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-cache' };
-    if (pathname.startsWith('/admin')) Object.assign(headers, { 'x-robots-tag': 'noindex, nofollow', 'x-frame-options': 'DENY' });
+    for (const r of HEADER_RULES) if (r.re.test(pathname)) Object.assign(headers, r.values);
+    delete headers['Strict-Transport-Security']; // not sent on plain http://localhost
     res.writeHead(200, headers).end(body);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
@@ -73,7 +84,7 @@ http.createServer(async (req, res) => {
     });
     const pending = [];
     try {
-      const response = await r.handler(request, { params, waitUntil: (p) => pending.push(p) });
+      const response = await r.handler(request, { params, ip: req.socket.remoteAddress, waitUntil: (p) => pending.push(p) });
       const headers = {};
       response.headers.forEach((v, k) => { headers[k] = v; });
       res.writeHead(response.status, headers).end(Buffer.from(await response.arrayBuffer()));

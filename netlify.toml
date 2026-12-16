@@ -8,7 +8,8 @@
 [functions]
   node_bundler = "esbuild"
 
-# Keep the admin portal out of search engines and inside its own frame.
+# Admin portal: out of search engines, never framed, and a strict Content
+# Security Policy so only the portal's own scripts can run on it.
 [[headers]]
   for = "/admin/*"
   [headers.values]
@@ -16,12 +17,17 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "same-origin"
     Cache-Control = "no-store"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
 
 # Share images: cache for a week so WhatsApp, Facebook and others fetch them quickly.
 [[headers]]
