@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uganda Safari Packages | Trek Uganda Wildlife Safaris</title>
+  <meta name="description" content="Browse tailor-made Uganda safari packages: gorilla trekking in Bwindi, Kibale chimpanzees, Murchison Falls and Queen Elizabeth wildlife safaris, with indicative prices." />
+  <meta name="theme-color" content="#0E0F0C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trek Uganda Wildlife Safaris" />
+  <meta property="og:title" content="Uganda Safari Packages | Trek Uganda Wildlife Safaris" />
+  <meta property="og:description" content="Browse tailor-made Uganda safari packages: gorilla trekking in Bwindi, Kibale chimpanzees, Murchison Falls and Queen Elizabeth wildlife safaris, with indicative prices." />
+  <meta property="og:image" content="assets/images/uganda-savannah-elephants.jpg" />
+  <link rel="icon" href="assets/brand/trek-uganda-logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="safaris">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <img class="page-hero-bg" src="assets/images/uganda-savannah-elephants.jpg" alt="" data-parallax />
+      <div class="wrap">
+        <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Safaris</span></nav>
+        <p class="kicker kicker-light reveal">Uganda safari tours</p>
+        <h1 class="page-title reveal">Safari packages <em>&amp; tailor-made routes</em></h1>
+        <p class="page-lede reveal">Signature sample itineraries, each one reshaped around your dates, lodge style, private 4x4 or fly-in transfers.</p>
+      </div>
+    </section>
+    <section class="section-sm" style="padding-top:0">
+      <div class="wrap">
+        <form class="filters" id="pkg-filters" role="search" onsubmit="return false">
+          <div class="field">
+            <label for="f-q">Search</label>
+            <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="f-q" type="search" placeholder="Bwindi, gorillas, Murchison…" /></div>
+          </div>
+          <div class="field"><label for="f-exp">Experience</label><select id="f-exp"><option value="">All experiences</option></select></div>
+          <div class="field"><label for="f-dur">Duration</label>
+            <select id="f-dur"><option value="">Any length</option><option value="3-4">3 – 4 days</option><option value="5-7">5 – 7 days</option><option value="8+">8+ days</option></select></div>
+          <div class="field"><label for="f-sort">Sort by</label>
+            <select id="f-sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="days-asc">Shortest first</option><option value="days-desc">Longest first</option></select></div>
+        </form>
+        <div class="results-bar">
+          <div class="chip-row" id="f-parks" aria-label="Filter by park"></div>
+          <p class="results-count" id="pkg-count" aria-live="polite"></p>
+        </div>
+        <div class="pkg-grid" id="pkg-grid"></div>
+        <div class="empty" id="pkg-empty" hidden>
+          <h3>No safaris match those filters</h3>
+          <p>Try another park or duration, or let us design one around you.</p>
+          <button type="button" class="btn btn-dark" id="pkg-reset">Reset filters</button>
+        </div>
+      </div>
+    </section>
+    <section class="section-sm">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Can't find <em>your</em> safari?</h2>
+            <p>Tell us your dates and dream sightings. We'll design a private route from 3 to 21+ days and reply within 24 hours.</p>
+          </div>
+          <div class="actions">
+            <a href="book.html" class="btn btn-sun">Plan my safari <i class="arrow"></i></a>
+            <a href="#" data-wa-link class="btn btn-ghost-light">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

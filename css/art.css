@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Earth-painting art layer (Ugandan barkcloth, earth pigments, basket weave)
+   ========================================================================== */
+:root {
+  --ochre: #d89a3a;
+  --terracotta: #b4532a;
+  --umber: #5a3320;
+  --clay: #e9d2b4;
+}
+
+/* Barkcloth: fibrous, hand-beaten texture from fig-tree bark */
+.barkcloth {
+  background-color: var(--terracotta);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.32' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.16 0 0 0 0 0.08 0 0 0 0.9 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.6 0 0 0 0 0.24 0 0 0 0.5 -0.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 80% 0%, #c8622f 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, #8e3b1c 0%, transparent 65%);
+}
+
+/* Ragged, hand-painted section edges (masked, so the texture runs to the edge) */
+[data-paint-edge] {
+  --edge-h: 40px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='10' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath filter='url(%23r)' d='M-20 60 L-20 22 C60 12 110 28 170 20 C240 10 290 24 360 16 C430 8 470 26 540 21 C610 16 650 6 730 13 C800 19 850 30 930 22 C1000 14 1050 6 1120 14 C1190 22 1240 30 1310 20 C1360 13 1400 18 1460 16 L1460 60 Z'/%3E%3C/svg%3E") top / 100% var(--edge-h) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='10' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath filter='url(%23r)' d='M-20 60 L-20 22 C60 12 110 28 170 20 C240 10 290 24 360 16 C430 8 470 26 540 21 C610 16 650 6 730 13 C800 19 850 30 930 22 C1000 14 1050 6 1120 14 C1190 22 1240 30 1310 20 C1360 13 1400 18 1460 16 L1460 60 Z'/%3E%3C/svg%3E") bottom / 100% var(--edge-h) no-repeat, linear-gradient(#000, #000) center / 100% calc(100% - var(--edge-h) * 2 + 2px) no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='10' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath filter='url(%23r)' d='M-20 60 L-20 22 C60 12 110 28 170 20 C240 10 290 24 360 16 C430 8 470 26 540 21 C610 16 650 6 730 13 C800 19 850 30 930 22 C1000 14 1050 6 1120 14 C1190 22 1240 30 1310 20 C1360 13 1400 18 1460 16 L1460 60 Z'/%3E%3C/svg%3E") top / 100% var(--edge-h) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='10' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath filter='url(%23r)' d='M-20 60 L-20 22 C60 12 110 28 170 20 C240 10 290 24 360 16 C430 8 470 26 540 21 C610 16 650 6 730 13 C800 19 850 30 930 22 C1000 14 1050 6 1120 14 C1190 22 1240 30 1310 20 C1360 13 1400 18 1460 16 L1460 60 Z'/%3E%3C/svg%3E") bottom / 100% var(--edge-h) no-repeat, linear-gradient(#000, #000) center / 100% calc(100% - var(--edge-h) * 2 + 2px) no-repeat;
+}
+.paint-edge { display: none; }
+
+/* Big brush swirl that paints itself in */
+[data-brush-swirl] { position: relative; }
+.brush-swirl { position: absolute; right: -4%; top: -6%; width: min(820px, 70vw); height: auto; pointer-events: none; z-index: 0; opacity: .9; }
+.brush-swirl path { fill: none; stroke: #f0b257; stroke-width: 52; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .5; }
+.brush-swirl path.b2 { stroke: var(--umber); stroke-width: 26; opacity: .4; }
+.brush-swirl.is-painted path { animation: paintIn 2.6s cubic-bezier(.6,.05,.25,1) forwards; }
+.brush-swirl.is-painted path.b2 { animation-delay: .7s; }
+@keyframes paintIn { to { stroke-dashoffset: 0; } }
+
+/* Brush underline under emphasised words */
+em.has-paint { position: relative; display: inline-block; z-index: 0; }
+.brush-line { position: absolute; left: -4%; bottom: -0.06em; width: 108%; height: .42em; z-index: -1; overflow: visible; pointer-events: none; }
+.brush-line path { fill: none; stroke: var(--ochre); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85; }
+.brush-line.is-painted path { animation: paintIn 1.3s cubic-bezier(.6,.05,.25,1) .35s forwards; }
+
+/* Woven basket zig-zag */
+[data-weave] { display: block; width: min(420px, 80%); height: 28px; }
+.weave { width: 100%; height: 100%; overflow: visible; }
+.weave path { fill: none; stroke: var(--ochre); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.weave path.w2 { stroke: var(--clay); opacity: .55; }
+.weave.is-painted path { animation: paintIn 2.2s ease forwards; }
+.weave.is-painted path.w2 { animation-delay: .4s; }
+
+/* Painted number badges on the experiences page */
+.art-page .xp-num { z-index: 1; isolation: isolate; padding: 6px 10px; text-shadow: none; }
+.art-page .xp-num::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .92;
+  background: var(--terracotta);
+  border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%;
+  filter: url(#earth-rough);
+}
+
+/* Earth-pigment wash behind a section */
+.earth-wash { position: relative; isolation: isolate; }
+.earth-wash::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 8% 20%, rgba(216,154,58,.22), transparent 70%),
+    radial-gradient(35% 45% at 95% 80%, rgba(180,83,42,.18), transparent 70%);
+  filter: url(#earth-rough);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brush-swirl path, .brush-line path, .weave path { stroke-dashoffset: 0; animation: none !important; }
+}
+
+/* Readable content on barkcloth */
+.barkcloth .kicker { color: #ffe3bf; }
+.barkcloth .display em, .barkcloth h2 em { color: #ffe0a8; }
+.barkcloth .value { background: rgba(60, 24, 8, 0.34); border-color: rgba(255, 228, 196, 0.2); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.barkcloth .value p, .barkcloth .value li { color: rgba(255, 246, 236, 0.9); }
+.barkcloth .value li svg { color: #ffd08a; }
+.barkcloth .value .why-ico { background: linear-gradient(140deg, #f6e7d3, #ecd3b6); }
+.cta-band.barkcloth .btn-light:hover { background: var(--ink); color: #fff; }

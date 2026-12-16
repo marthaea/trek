@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan & Book Your Uganda Safari | Trek Uganda Wildlife Safaris</title>
+  <meta name="description" content="Build your Uganda safari enquiry: choose a package, dates, travellers, lodge level and extras, and see an indicative quote instantly." />
+  <meta name="theme-color" content="#0E0F0C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trek Uganda Wildlife Safaris" />
+  <meta property="og:title" content="Plan & Book Your Uganda Safari | Trek Uganda Wildlife Safaris" />
+  <meta property="og:description" content="Build your Uganda safari enquiry: choose a package, dates, travellers, lodge level and extras, and see an indicative quote instantly." />
+  <meta property="og:image" content="assets/images/luxury-safari-lodge.jpg" />
+  <link rel="icon" href="assets/brand/trek-uganda-logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body data-page="book">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero page-hero-compact">
+      <img class="page-hero-bg" src="assets/images/luxury-safari-lodge.jpg" alt="" data-parallax />
+      <div class="wrap">
+        <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Plan your safari</span></nav>
+        <p class="kicker kicker-light reveal">Plan your safari</p>
+        <h1 class="page-title reveal">Design your <em>journey</em></h1>
+        <p class="page-lede reveal">Choose a route, dates and lodge style, then send it to our Kampala team. No payment is taken online.</p>
+      </div>
+    </section>
+    <section class="section-sm">
+      <div class="wrap">
+        <div id="book-success" hidden></div>
+        <div class="detail-grid" id="book-layout">
+          <form class="form-card" id="book-form" novalidate>
+            <div class="form-step">
+              <div class="step-head"><span class="n">1</span><div><h2>Your safari</h2><p>Start from a sample route or ask for a fully custom one.</p></div></div>
+              <div class="form-grid">
+                <div class="field span-2"><label for="b-package">Safari package</label><select id="b-package"></select></div>
+                <div class="field"><label for="b-date">Preferred start date <span class="req">*</span></label><input id="b-date" type="date" required /></div>
+                <div class="field"><label for="b-currency">Currency</label><select id="b-currency"><option value="USD">USD ($)</option><option value="UGX">UGX (Ugandan Shillings)</option></select></div>
+              </div>
+            </div>
+            <div class="form-step">
+              <div class="step-head"><span class="n">2</span><div><h2>Who's travelling</h2><p>Children under 15 can't trek gorillas, but are welcome on most safaris.</p></div></div>
+              <div class="form-grid">
+                <div class="field"><label for="b-adults">Adults <span class="req">*</span></label><div class="stepper"><button type="button" data-step="-1" data-for="b-adults" aria-label="Fewer adults">−</button><input id="b-adults" type="number" min="1" max="30" value="2" required /><button type="button" data-step="1" data-for="b-adults" aria-label="More adults">+</button></div></div>
+                <div class="field"><label for="b-children">Children (under 15)</label><div class="stepper"><button type="button" data-step="-1" data-for="b-children" aria-label="Fewer children">−</button><input id="b-children" type="number" min="0" max="20" value="0" /><button type="button" data-step="1" data-for="b-children" aria-label="More children">+</button></div></div>
+              </div>
+            </div>
+            <div class="form-step">
+              <div class="step-head"><span class="n">3</span><div><h2>Lodge style</h2><p>From premier lodges to simple eco-camps.</p></div></div>
+              <div class="tier-grid" id="b-tiers"></div>
+            </div>
+            <div class="form-step">
+              <div class="step-head"><span class="n">4</span><div><h2>Optional extras</h2><p>Pick anything you would like us to arrange.</p></div></div>
+              <div class="addon-grid" id="b-addons"></div>
+            </div>
+            <div class="form-step">
+              <div class="step-head"><span class="n">5</span><div><h2>Your details</h2><p>So our team can reply with a confirmed quote.</p></div></div>
+              <div class="form-grid">
+                <div class="field"><label for="b-name">Full name <span class="req">*</span></label><input id="b-name" type="text" autocomplete="name" required /></div>
+                <div class="field"><label for="b-email">Email <span class="req">*</span></label><input id="b-email" type="email" autocomplete="email" required /></div>
+                <div class="field"><label for="b-phone">Phone / WhatsApp <span class="req">*</span></label><input id="b-phone" type="tel" autocomplete="tel" required placeholder="+256…" /></div>
+                <div class="field"><label for="b-country">Country of residence <span class="req">*</span></label><input id="b-country" type="text" autocomplete="country-name" required placeholder="e.g. Uganda, United Kingdom, USA" /></div>
+                <div class="field span-2"><label for="b-special">Special requests</label><textarea id="b-special" placeholder="Dietary needs, gorilla sector preferences, celebrations, mobility notes…"></textarea></div>
+              </div>
+              <button type="submit" class="btn btn-sun" style="margin-top:24px;width:100%">Send safari enquiry <i class="arrow"></i></button>
+            </div>
+          </form>
+          <aside>
+            <div class="quote-card" id="quote-card">
+              <div class="quote-img"><img id="q-img" src="assets/images/bwindi-mountain-gorilla.jpg" alt="" /></div>
+              <h3 id="q-title">Your safari</h3>
+              <div class="q-rows">
+                <div><span>Duration</span><strong id="q-days">-</strong></div>
+                <div><span>Travellers</span><strong id="q-trav">-</strong></div>
+                <div><span>Lodge style</span><strong id="q-tier">-</strong></div>
+                <div><span>Extras</span><strong id="q-extras">None</strong></div>
+              </div>
+              <div class="q-total"><span>Indicative total</span><strong id="q-total">-</strong></div>
+              <p class="q-note">No payment is taken on this website. Final pricing is confirmed after UWA permit and lodge availability checks.</p>
+              <a href="#" class="btn btn-wa" id="q-wa"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2Z"/></svg>Discuss on WhatsApp</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
