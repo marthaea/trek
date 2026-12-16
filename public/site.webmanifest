@@ -1,0 +1,20 @@
+{
+  "name": "Trek Uganda Wildlife Safaris",
+  "short_name": "Trek Uganda",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#0e0f0c",
+  "icons": [
+    {
+      "src": "assets/og/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/og/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

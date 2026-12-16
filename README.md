@@ -77,6 +77,20 @@ npm test                  # API tests
 
 Locally, the API uses an embedded Postgres (PGlite) stored in `.data/`, so there's nothing to set up. Set `DATABASE_URL` in `.env` to use a real Neon database instead.
 
+## SEO and sharing
+
+`scripts/seo.mjs` runs on every Netlify deploy. It writes into each page:
+- titles, descriptions and canonical links;
+- Open Graph and Twitter share tags, using the 1200×630 images in `public/assets/og/`;
+- icons and structured data: TravelAgency, breadcrumbs, safari trips, parks and articles.
+
+It also generates `sitemap.xml`, `robots.txt` and `site.webmanifest`.
+
+**Where to make changes:**
+- Page titles and descriptions: the `PAGES` list in `scripts/seo.mjs`. Don't edit the block between `seo:start` and `seo:end` in the HTML.
+- Site address: comes from Netlify automatically. Once you add a custom domain, set it as the primary domain and redeploy, or set `SITE_URL`.
+- After launch: submit `https://your-domain/sitemap.xml` in Google Search Console.
+
 ## Editing content
 
 Everything shown on the site comes from `public/js/data.js`.

@@ -5,9 +5,12 @@
   "description": "Trek Uganda Wildlife Safaris website, enquiries API and admin portal",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "test": "node scripts/test-api.mjs"
+    "test": "node scripts/test-api.mjs",
+    "seo": "node scripts/seo.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0"
   },

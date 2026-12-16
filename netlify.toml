@@ -1,5 +1,7 @@
 # Netlify configuration for Trek Uganda Wildlife Safaris
 [build]
+  # Writes SEO tags, sitemap.xml and robots.txt using the live site address.
+  command = "node scripts/seo.mjs"
   publish = "public"
   functions = "netlify/functions"
 

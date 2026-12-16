@@ -15,6 +15,33 @@
   function h(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; }
   function setTitle(t) { document.title = t + ' | Trek Uganda Wildlife Safaris'; }
   function setMeta(desc) { var m = $('meta[name="description"]'); if (m && desc) m.setAttribute('content', desc); }
+  /* Per-item SEO for pages filled in by JavaScript (search engines run it):
+     canonical URL, share tags and structured data. */
+  var SITE_URL = (($('meta[name="site-url"]') || {}).content || location.origin).replace(/\/+$/, '');
+  function setAttr(sel, attr, val) { var el = $(sel); if (el && val) el.setAttribute(attr, val); }
+  function setSeo(o) {
+    var url = SITE_URL + '/' + o.path;
+    var title = o.title + ' | Trek Uganda Wildlife Safaris';
+    var img = o.image ? SITE_URL + '/' + o.image.replace(/^\//, '') : '';
+    setAttr('link[rel="canonical"]', 'href', url);
+    setAttr('meta[property="og:url"]', 'content', url);
+    setAttr('meta[property="og:title"]', 'content', title);
+    setAttr('meta[name="twitter:title"]', 'content', title);
+    setAttr('meta[property="og:description"]', 'content', o.description);
+    setAttr('meta[name="twitter:description"]', 'content', o.description);
+    if (o.type) setAttr('meta[property="og:type"]', 'content', o.type);
+    (o.schema || []).forEach(function (s) {
+      var tag = document.createElement('script');
+      tag.type = 'application/ld+json';
+      tag.text = JSON.stringify(s);
+      document.head.appendChild(tag);
+    });
+  }
+  function crumbsLd(list) {
+    return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/']].concat(list).map(function (x, i) {
+      return { '@type': 'ListItem', position: i + 1, name: x[0], item: SITE_URL + x[1] };
+    }) };
+  }
   function heroHtml(o) {
     return '<section class="page-hero' + (o.cls ? ' ' + o.cls : '') + '">' +
       '<img class="page-hero-bg" src="' + esc(o.img) + '" alt="" data-parallax />' +
@@ -183,6 +210,16 @@
     var p = PKGS.filter(function (x) { return x.slug === slug; })[0] || (slug ? null : PKGS[0]);
     if (!p) return notFound('safari', 'safaris.html', 'See all safaris');
     setTitle(p.title); setMeta(p.shortDescription);
+    var tripPath = 'safari-detail.html?slug=' + encodeURIComponent(p.slug);
+    setSeo({ path: tripPath, title: p.title, description: p.shortDescription, image: T.pkgImage(p), schema: [
+      { '@context': 'https://schema.org', '@type': 'TouristTrip', name: p.title, description: p.shortDescription,
+        url: SITE_URL + '/' + tripPath, image: SITE_URL + '/' + T.pkgImage(p), touristType: ['Wildlife lovers', 'Nature travellers'],
+        provider: { '@id': SITE_URL + '/#organization' },
+        itinerary: { '@type': 'ItemList', itemListElement: (p.days || []).map(function (d, i) {
+          return { '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: d.title || ('Day ' + (i + 1)) } };
+        }) } },
+      crumbsLd([['Safaris', '/safaris.html'], [p.title, '/' + tripPath]])
+    ] });
     var custom = !p.priceUsd;
     var tierNames = ['Luxury', 'Mid-range', 'Classic'];
     var tierIcons = ['sun', 'home', 'leaf'];
@@ -345,6 +382,14 @@
     var d = destBySlug(slug) || (slug ? null : DESTS[0]);
     if (!d) return notFound('destination', 'destinations.html', 'See all destinations');
     setTitle(d.name); setMeta(d.shortDescription);
+    var destPath = 'destination-detail.html?slug=' + encodeURIComponent(d.slug);
+    setSeo({ path: destPath, title: d.name, description: d.shortDescription, image: d.heroImage, schema: [
+      { '@context': 'https://schema.org', '@type': 'TouristDestination', name: d.name, description: d.shortDescription,
+        url: SITE_URL + '/' + destPath, image: SITE_URL + '/' + d.heroImage,
+        geo: { '@type': 'GeoCoordinates', latitude: d.latitude, longitude: d.longitude },
+        containedInPlace: { '@type': 'Country', name: 'Uganda' } },
+      crumbsLd([['Destinations', '/destinations.html'], [d.name, '/' + destPath]])
+    ] });
     var related = T.packagesForDestination(d);
     var idx = DESTS.indexOf(d);
     var others = DESTS.filter(function (x) { return x !== d; }).slice(idx % (DESTS.length - 3), idx % (DESTS.length - 3) + 3);
@@ -499,6 +544,14 @@
     var p = POSTS.filter(function (x) { return x.slug === slug; })[0] || (slug ? null : POSTS[0]);
     if (!p) return notFound('article', 'blog.html', 'See all guides');
     setTitle(p.title); setMeta(p.excerpt);
+    var postPath = 'blog-detail.html?slug=' + encodeURIComponent(p.slug);
+    setSeo({ path: postPath, title: p.title, description: p.excerpt, image: p.featuredImage, type: 'article', schema: [
+      { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt,
+        url: SITE_URL + '/' + postPath, mainEntityOfPage: SITE_URL + '/' + postPath, image: SITE_URL + '/' + p.featuredImage,
+        author: { '@type': 'Person', name: p.authorName || 'Trek Uganda team' }, publisher: { '@id': SITE_URL + '/#organization' },
+        articleSection: p.category },
+      crumbsLd([['Journal', '/blog.html'], [p.title, '/' + postPath]])
+    ] });
     // Content: paragraphs split by blank lines; a first line ending in ":" becomes a heading.
     var body = (p.content || '').split(/\n\s*\n/).map(function (block, i) {
       var lines = block.split('\n');
