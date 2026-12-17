@@ -132,7 +132,7 @@
             '</div>' +
             '<div class="footer-col"><h4>Talk to us</h4>' +
               '<a href="' + tel + '">' + esc(phone) + '</a>' +
-              (S.contactEmail ? '<a href="mailto:' + esc(S.contactEmail) + '">' + esc(S.contactEmail) + '</a>' : '') +
+              (S.contactEmail ? '<a href="mailto:' + esc(S.contactEmail) + '">' + esc(S.contactEmail) + '</a>' : '<span class="footer-addr">Email coming soon</span>') +
               '<a href="' + waLink() + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
               '<span class="footer-addr">' + esc(S.physicalAddress || 'Kampala, Uganda') + '</span>' +
               '<div class="socials">' +

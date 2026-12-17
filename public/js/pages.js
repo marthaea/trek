@@ -140,7 +140,7 @@
     form.insertAdjacentHTML('beforeend',
       '<div class="form-error" role="alert"><strong>We couldn\'t send this right now.</strong> Please try again in a moment, or send it straight to our team:' +
       '<div class="hero-ctas" style="margin-top:14px"><a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="' + waHref + '">' + icon('chat') + 'Send via WhatsApp</a>' +
-      '<a class="btn btn-outline" href="' + mailHref + '">' + icon('mail') + 'Send via email</a></div></div>');
+      (S.contactEmail ? '<a class="btn btn-outline" href="' + mailHref + '">' + icon('mail') + 'Send via email</a>' : '') + '</div></div>');
     form.querySelector('.form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -612,8 +612,16 @@
      ====================================================================== */
   function contactPage() {
     var email = S.contactEmail || '';
-    $('#c-mail-text').textContent = email;
-    $('#c-mail-card').href = 'mailto:' + email;
+    if (email) {
+      $('#c-mail-text').textContent = email;
+      $('#c-mail-card').href = 'mailto:' + email;
+    } else {
+      $('#c-mail-text').textContent = 'Coming soon';
+      var card = $('#c-mail-card');
+      card.removeAttribute('href');
+      card.classList.add('is-soon');
+      card.setAttribute('aria-disabled', 'true');
+    }
     var form = $('#contact-form'), done = $('#contact-success');
     prepareForm(form);
     var map = { name: 'c-name', email: 'c-email', phone: 'c-phone', country: 'c-country', subject: 'c-subject', message: 'c-msg' };

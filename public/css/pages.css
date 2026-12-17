@@ -541,3 +541,7 @@ a.c-card:hover { transform: translateX(6px); border-color: var(--sun); }
 @keyframes spin { to { transform: rotate(360deg); } }
 button[disabled] { opacity: .75; cursor: progress; }
 .form-error { margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: rgba(232,67,46,.08); border: 1px solid rgba(232,67,46,.3); font-size: 14.5px; }
+
+/* Contact card for an address that is not ready yet: not clickable */
+.c-card.is-soon { cursor: default; pointer-events: none; }
+.c-card.is-soon strong { opacity: .7; }

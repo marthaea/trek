@@ -16,7 +16,8 @@ window.TREK_UGANDA_DATA = {
       'Uganda holds a rare concentration of Africa’s most moving wilderness encounters. Within one remarkable country, ancient montane rainforests shelter endangered mountain gorillas, the River Nile thunders through Murchison Gorge, and golden savannahs carry herds of elephants beneath the snow-dusted Rwenzori peaks. Trek Uganda Wildlife Safaris designs unhurried, deeply personal journeys guided by knowledgeable Ugandan naturalists and grounded in respectful conservation.',
     contactPhone: '+256 779 026325',
     whatsappNumber: '256779026325',
-    contactEmail: 'enquiries@trekugandasafaris.example',
+    // Leave empty until the address is ready: the site then shows "Email coming soon".
+    contactEmail: '',
     physicalAddress: 'Kampala, Uganda',
     logoUrl: 'assets/brand/trek-uganda-logo.jpeg',
     socialInstagram: 'https://instagram.com',
