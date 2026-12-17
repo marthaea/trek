@@ -27,7 +27,7 @@
 .paint-edge { display: none; }
 
 /* Big brush swirl that paints itself in */
-[data-brush-swirl] { position: relative; }
+[data-brush-swirl] { position: relative; overflow-x: clip; } /* keep the swirl from widening the page on phones */
 .brush-swirl { position: absolute; right: -4%; top: -6%; width: min(820px, 70vw); height: auto; pointer-events: none; z-index: 0; opacity: .9; }
 .brush-swirl path { fill: none; stroke: #f0b257; stroke-width: 52; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .5; }
 .brush-swirl path.b2 { stroke: var(--umber); stroke-width: 26; opacity: .4; }

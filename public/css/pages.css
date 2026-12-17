@@ -477,7 +477,7 @@ a.c-card:hover { transform: translateX(6px); border-color: var(--sun); }
   .cta-band { grid-template-columns: 1fr; }
   .cta-band .actions { flex-direction: row; flex-wrap: wrap; }
   .detail-grid { grid-template-columns: 1fr; }
-  .price-card, .best-card, .quote-card { position: static; }
+  .price-card, .best-card, .quote-card { position: relative; top: auto; } /* relative, not static: keeps the decorative glow clipped inside the card */
   .detail-aside-desktop { display: none; }
   .mobile-book { display: flex; }
   .facts { grid-template-columns: 1fr 1fr; }
